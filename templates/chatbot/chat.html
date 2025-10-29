@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ bot_name }} - Chat</title>
+    {% load static %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'chatbot/styles.css' %}">
+    <script defer src="{% static 'chatbot/app.js' %}"></script>
+</head>
+<body>
+    <div class="bg">
+        <div class="bg__orb bg__orb--1"></div>
+        <div class="bg__orb bg__orb--2"></div>
+        <div class="bg__grid"></div>
+    </div>
+
+    <main class="shell">
+        <header class="topbar">
+            <div class="topbar__left">
+                <div class="logo">
+                    <span class="logo__icon">🤖</span>
+                    <span class="logo__text">{{ bot_name }}</span>
+                </div>
+                <span class="chip">Powered by Gemini</span>
+            </div>
+            <div class="topbar__right">
+                <button id="themeToggle" class="ghost-btn" aria-label="Toggle theme">🌓</button>
+                <a class="ghost-btn" href="https://ai.google.dev/" target="_blank" rel="noreferrer">Docs</a>
+            </div>
+        </header>
+
+        <section class="panel">
+            <div id="chat" class="chat" aria-live="polite" aria-label="Chat messages">
+                <div class="msg msg--bot fade-in">
+                    <div class="avatar">🤖</div>
+                    <div class="bubble">
+                        Hi! I am {{ bot_name }}. How can I help you today?
+                    </div>
+                </div>
+            </div>
+
+            <form id="composer" class="composer" onsubmit="return sendMessage(event)">
+                <div class="input">
+                    <input id="msg" type="text" placeholder="Ask anything..." autocomplete="off" aria-label="Message input" />
+                    <div id="typing" class="typing hidden" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+                <button id="send" class="btn" type="submit">
+                    <span class="btn__icon">➤</span>
+                    <span class="btn__label">Send</span>
+                </button>
+            </form>
+        </section>
+
+        <footer class="footer">
+            Keep your <code>GOOGLE_API_KEY</code> set in your environment to chat.
+        </footer>
+    </main>
+</body>
+</html>
+
+

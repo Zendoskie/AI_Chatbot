@@ -129,5 +129,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Load environment variables
 load_dotenv(BASE_DIR / '.env')
 
-# Gemini API settings
-GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY', '')
+# OpenRouter API settings
+OPENROUTER_API_KEY = os.getenv('OPENROUTER_API_KEY', '')
+GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY', '')  # Keep for backward compatibility

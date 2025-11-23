@@ -7,6 +7,12 @@ from django.views.decorators.csrf import csrf_exempt
 from .services import get_gemini_response
 
 
+def intro_page(request: HttpRequest):
+    return render(request, 'chatbot/intro.html', {
+        'bot_name': 'DonAI',
+    })
+
+
 def chat_page(request: HttpRequest):
     return render(request, 'chatbot/chat.html', {
         'bot_name': 'DonAI',
@@ -23,8 +29,9 @@ def chat_api(request: HttpRequest):
         if not user_message:
             return JsonResponse({'error': 'Empty message'}, status=400)
 
-        if not getattr(settings, 'GOOGLE_API_KEY', ''):
-            return JsonResponse({'error': 'Missing GOOGLE_API_KEY in environment'}, status=500)
+        api_key = getattr(settings, 'OPENROUTER_API_KEY', '') or getattr(settings, 'GOOGLE_API_KEY', '')
+        if not api_key:
+            return JsonResponse({'error': 'Missing API key (OPENROUTER_API_KEY or GOOGLE_API_KEY) in environment'}, status=500)
 
         reply = get_gemini_response(user_message)
         return JsonResponse({'reply': reply})
